@@ -29,9 +29,19 @@
       display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
       gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
     }
+    header > div:first-child { flex: 1; min-width: 260px; }
     .kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); }
     h1 { margin: 2px 0 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
     .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .hdr-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .qr-badge {
+      display: flex; align-items: center; gap: 8px; padding: 5px 8px 5px 5px;
+      border: 1px solid var(--border); border-radius: 9px; background: #fff; color: #0f172a;
+      text-decoration: none;
+    }
+    .qr-badge svg { width: 52px; height: 52px; flex-shrink: 0; border-radius: 4px; }
+    .qr-txt { font-size: 10px; line-height: 1.25; }
+    .qr-txt strong { display: block; font-size: 10.5px; color: var(--primary); }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
     }
@@ -46,7 +56,7 @@
     }
     .mini-kicker { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); }
     .mini-val { font-size: 13.5px; font-weight: 800; }
-    .mini-p { margin: 0; font-size: 11.5px; color: var(--muted); }
+    .mini-p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.42; }
     .step-box {
       border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
     }
@@ -56,7 +66,7 @@
       font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .step-h { margin: 0; font-size: 13.5px; font-weight: 700; }
-    .step-p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .step-p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.48; }
     .accent-btn {
       padding: 7px 13px; border-radius: 8px; border: none; font-size: 12px; font-weight: 700;
       background: var(--primary); color: var(--primary-fg); cursor: pointer;
@@ -81,13 +91,17 @@
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
-    @page { size: letter portrait; margin: 0.36in; }
+    @page { size: letter portrait; margin: 0.34in; }
     @media print {
-      body { background: #fff !important; color: #0f172a !important; padding: 0 !important; }
+      body { background: #fff !important; color: #0f172a !important; padding: 0 !important; line-height: 1.38 !important; }
       .no-print { display: none !important; }
       .wrap { gap: 10px !important; max-width: 100% !important; }
-      header { padding-bottom: 8px !important; }
+      header { flex-wrap: nowrap !important; align-items: center !important; padding-bottom: 8px !important; }
+      header > div:first-child { min-width: 0 !important; }
       h1 { font-size: 19px !important; }
+      .sub { font-size: 11.5px !important; }
+      .qr-badge { padding: 3px 6px 3px 3px !important; }
+      .qr-badge svg { width: 46px !important; height: 46px !important; }
       .card, .step-box { break-inside: avoid; padding: 10px !important; }
       .print-break { break-before: page; }
       .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
@@ -102,11 +116,17 @@
     <!-- Header -->
     <header>
       <div>
-        <div class="kicker">Fly-Casting Practice Tool · v12 Master Release</div>
+        <div class="kicker">Fly-Casting Practice Tool · v12 · 2024 FFI Terminology</div>
         <h1>Roll Cast Grass Trainer — Field Setup &amp; Use Guide</h1>
-        <p class="sub">Calibrate your anchor spot on grass, build a true D-loop, and groove a crisp parallel roll cast</p>
+        <p class="sub">Calibrate your Anchor Position, form a full D Loop, and deliver an in-plane Roll Cast</p>
       </div>
-      <button onclick="window.print()" class="no-print accent-btn">Print / Save PDF</button>
+      <div class="hdr-right">
+        <a class="qr-badge" href="https://slevetan.github.io/roll-cast-tool/" title="Open Mobile Field Hub">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" shape-rendering="crispEdges" role="img" aria-label="QR code for Roll Cast Trainer Field Hub"><rect width="39" height="39" fill="#ffffff"/><path fill="#0f172a" d="M5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM29 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM33 5h1v1h-1zM5 6h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM31 7h1v1h-1zM33 7h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM33 8h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM33 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM27 10h1v1h-1zM33 10h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM23 12h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM33 14h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM33 18h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM32 24h1v1h-1zM5 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM25 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM33 26h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM5 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM29 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM5 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM5 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM17 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM5 31h1v1h-1zM7 31h1v1h-1zM8 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM5 32h1v1h-1zM11 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM5 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM9 33h1v1h-1zM10 33h1v1h-1zM11 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM19 33h1v1h-1zM22 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1z"/></svg>
+          <div class="qr-txt"><strong>Scan for Video</strong>Live Animation,<br/>3D Model &amp; AR</div>
+        </a>
+        <button onclick="window.print()" class="no-print accent-btn">Print / Save PDF</button>
+      </div>
     </header>
 
     <!-- Recommended Practice Tackle -->
@@ -143,8 +163,8 @@
     <section class="no-print card">
       <div class="row-between" style="margin-bottom: 10px;">
         <div>
-          <h2 class="sec-title">Interactive Animated Walkthrough</h2>
-          <p class="sub" style="margin-top:2px;">True 10-to-2 clock orientation (caster on right facing target left) · includes zoomed v12 Stepped-Gate cartridge inset</p>
+          <h2 class="sec-title">Interactive FFI Roll Cast Walkthrough</h2>
+          <p class="sub" style="margin-top:2px;">Matches FFI CI Prep Video (caster right → target left) · true Before-Anchor-Release roll into Straight Fly Leg</p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button id="btnPlay" class="accent-btn">Pause</button>
@@ -155,14 +175,14 @@
 
       <div style="display:flex;flex-wrap:wrap;gap:6px;" id="phasePills">
         <button data-phase="0" class="phase-pill active">1. Start (35–40 ft)</button>
-        <button data-phase="1" class="phase-pill">2. 2 o'Clock Calibration</button>
-        <button data-phase="2" class="phase-pill">3. Cast Over J-Curl V-Arms</button>
-        <button data-phase="3" class="phase-pill">4. Slow Draw &amp; Seat Yarn</button>
-        <button data-phase="4" class="phase-pill">5. Deliver Roll Cast</button>
+        <button data-phase="1" class="phase-pill">2. Lift &amp; D Loop Calibration</button>
+        <button data-phase="2" class="phase-pill">3. Lay Over J-Curl V-Arms</button>
+        <button data-phase="3" class="phase-pill">4. Draw to Key Position (~2:00)</button>
+        <button data-phase="4" class="phase-pill">5. Delivery Cast &amp; Straight Fly Leg</button>
       </div>
 
       <div class="stage-wrap">
-        <canvas id="castCanvas" style="width:100%;height:330px;display:block;"></canvas>
+        <canvas id="castCanvas" style="width:100%;height:345px;display:block;"></canvas>
       </div>
 
       <div class="ctrl-bar">
@@ -170,18 +190,18 @@
         <input id="scrubber" type="range" min="0" max="1000" value="0" style="width:100%;accent-color:#0f766e;cursor:pointer;" aria-label="Animation timeline scrubber" />
       </div>
       <p id="phaseCaption" style="margin:8px 0 0;font-size:13px;">
-        Start with your ¾"–1" yarn fly 35–40 ft straight ahead, rod tip touching the ground, and zero slack in the line.
+        Start with your ¾"–1" yarn fly 35–40 ft straight ahead, rod tip touching the grass, and zero slack in the line.
       </p>
     </section>
 
-    <!-- PART 1: Finding Your Stake Location -->
+    <!-- PART 1: Finding Your Anchor Position -->
     <section class="card">
       <div class="row-between" style="margin-bottom: 12px;">
         <div>
           <div class="kicker">Part 1 · Lawn Calibration</div>
-          <h2 class="sec-title">Finding Where to Stake the Trainer</h2>
+          <h2 class="sec-title">Finding Your Exact Anchor Position</h2>
         </div>
-        <span class="pill-note">Do this once per rod &amp; line length</span>
+        <span class="pill-note">Calibrate once per rod &amp; line length</span>
       </div>
 
       <div class="grid-2">
@@ -197,21 +217,25 @@
             <line x1="36" y1="126" x2="292" y2="126" stroke="#64748b" stroke-width="1.2"/>
             <polygon points="36,126 43,123 43,129" fill="#64748b"/>
             <polygon points="292,126 285,123 285,129" fill="#64748b"/>
-            <text x="164" y="123" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">35 – 40 ft straight ahead (no slack)</text>
+            <text x="164" y="123" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">35 – 40 ft straight layout (zero slack)</text>
+            <!-- Caster -->
             <circle cx="336" cy="52" r="8" fill="#475569"/>
             <path d="M 336 60 L 336 86 L 328 110 M 336 86 L 344 110 M 336 67 L 320 77" stroke="#475569" stroke-width="3.2" stroke-linecap="round" fill="none"/>
             <line x1="322" y1="76" x2="270" y2="108" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/>
             <circle cx="270" cy="108" r="3" fill="#0f766e"/>
-            <text x="242" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#0f766e">Rod tip at ground</text>
-            <line x1="270" y1="108" x2="108" y2="108" stroke="#eab308" stroke-width="2.6"/>
-            <line x1="108" y1="108" x2="40" y2="108" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="242" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#0f766e">Rod tip at grass</text>
+            <!-- WF line + Connection Point dot + Tapered leader + Yarn -->
+            <line x1="270" y1="108" x2="112" y2="108" stroke="#ea580c" stroke-width="2.6"/>
+            <circle cx="112" cy="108" r="3" fill="#0f172a"/>
+            <line x1="112" y1="108" x2="40" y2="108" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2"/>
             <ellipse cx="36" cy="108" rx="7" ry="4" fill="#ec4899" stroke="#f9a8d4" stroke-width="1"/>
             <text x="36" y="82" text-anchor="middle" font-size="10" font-weight="600" fill="#ec4899">¾"–1" Yarn</text>
-            <text x="176" y="100" text-anchor="middle" font-size="10" fill="#ca8a04" font-weight="600">WF Floating Line</text>
-            <text x="80" y="100" text-anchor="middle" font-size="10" fill="#64748b">7½ ft Leader</text>
+            <text x="190" y="100" text-anchor="middle" font-size="10" fill="#ea580c" font-weight="700">WF Floating Line</text>
+            <text x="112" y="90" text-anchor="middle" font-size="9" fill="#0f172a" font-weight="600">Connection Pt</text>
+            <text x="74" y="102" text-anchor="middle" font-size="9.5" fill="#64748b">7½ ft Leader</text>
           </svg>
           <p class="step-p">
-            Stretch your line straight out on the grass so the yarn fly sits <strong>35–40 ft</strong> in front of you. Lower the <strong>rod tip to the grass</strong> and strip in until there is <strong>zero slack</strong>.
+            Lay your line straight out on the grass so the yarn fly sits <strong>35–40 ft</strong> in front of you. Lower the <strong>rod tip to the grass</strong> and remove all slack.
           </p>
         </div>
 
@@ -219,24 +243,29 @@
         <div class="step-box">
           <div class="step-head">
             <span class="step-num">2</span>
-            <h3 class="step-h">Raise to ~2 o'Clock &amp; Stake Where Fly Stops</h3>
+            <h3 class="step-h">Lift &amp; Draw to Key Position (~2:00) · Stake Trainer</h3>
           </div>
-          <svg viewBox="0 0 380 142" style="background:rgba(148,163,184,0.08);" role="img" aria-label="Step 2 lift rod to 2 o'clock forming D-loop and stake trainer where yarn stops">
+          <svg viewBox="0 0 380 142" style="background:rgba(148,163,184,0.08);" role="img" aria-label="Step 2 Lift and draw rod to Key Position around 2 o'clock forming sweeping D Loop and stake trainer at Anchor Position">
             <line x1="12" y1="110" x2="368" y2="110" stroke="#16a34a" stroke-width="2.5"/>
             <rect x="12" y="111" width="356" height="22" fill="#16a34a" fill-opacity="0.12"/>
-            <circle cx="294" cy="68" r="24" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 3"/>
-            <text x="294" y="40" text-anchor="middle" font-size="9" fill="#64748b">12</text>
-            <text x="322" y="59" font-size="10" font-weight="700" fill="#0f766e">2:00</text>
-            <circle cx="308" cy="52" r="8" fill="#475569"/>
-            <path d="M 308 60 L 308 86 L 301 110 M 308 86 L 316 110 M 308 66 L 294 66" stroke="#475569" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-            <line x1="294" y1="66" x2="336" y2="26" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M 336 26 C 362 46, 354 104, 290 108 L 185 108" fill="none" stroke="#eab308" stroke-width="2.6"/>
-            <text x="348" y="101" text-anchor="middle" font-size="10" font-weight="700" fill="#ca8a04">D-Loop</text>
+            <!-- Caster on right facing left, rod back at ~2:00 Key Position with sweeping D Loop behind -->
+            <circle cx="290" cy="52" r="8" fill="#475569"/>
+            <path d="M 290 60 L 290 86 L 284 110 M 290 86 L 296 110 M 290 66 L 280 62" stroke="#475569" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <!-- Rod tilted back to ~2:00 Key Position -->
+            <line x1="280" y1="62" x2="342" y2="34" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+            <text x="314" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">Key Position (~2:00)</text>
+            <!-- Tall sweeping rounded D Loop behind caster (matches FFI CI Prep Video!) -->
+            <path d="M 342 34 C 366 64, 344 106, 286 108 L 194 108" fill="none" stroke="#ea580c" stroke-width="2.6"/>
+            <text x="344" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="#ea580c">D Loop</text>
+            <!-- Drag arrow -->
             <line x1="42" y1="98" x2="128" y2="98" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="3 2"/>
             <polygon points="134,98 125,94 125,102" fill="#ec4899"/>
-            <text x="84" y="91" text-anchor="middle" font-size="10" fill="#ec4899" font-weight="600">Yarn drags back</text>
-            <line x1="185" y1="108" x2="148" y2="108" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="84" y="90" text-anchor="middle" font-size="9.5" fill="#ec4899" font-weight="600">Anchor drags back</text>
+            <!-- Connection Point + Leader + stopped yarn -->
+            <circle cx="194" cy="108" r="2.8" fill="#0f172a"/>
+            <line x1="194" y1="108" x2="148" y2="108" stroke="#64748b" stroke-width="1.5"/>
             <ellipse cx="144" cy="108" rx="6.5" ry="3.8" fill="#ec4899" stroke="#f9a8d4" stroke-width="1"/>
+            <!-- Trainer staked at Anchor Position -->
             <g transform="translate(148, 84)">
               <rect x="-8" y="22" width="22" height="4" rx="1" fill="#2563eb"/>
               <rect x="-1" y="5" width="7" height="19" fill="#334155"/>
@@ -245,10 +274,10 @@
               <text x="-12" y="-12" text-anchor="end" font-size="9.5" font-weight="700" fill="#0f766e">← Smooth Front (+Y)</text>
               <text x="10" y="-12" text-anchor="start" font-size="9.5" font-weight="600" fill="#64748b">Clips (−Y) →</text>
             </g>
-            <text x="152" y="127" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Pull 4× 16d nails from spine &amp; stake here</text>
+            <text x="152" y="127" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f766e">Stake trainer at Anchor Position (4× 16d nails)</text>
           </svg>
           <p class="step-p">
-            Slowly lift and bring the rod back to <strong>~2 o'clock</strong> to form a large <strong>D-loop</strong>. Mark where the yarn stops, pull the 4× 16d nails from the upright's side quiver, and stake the trainer right there—<strong>smooth front (+Y) facing target</strong>.
+            Execute a smooth <strong>Lift</strong> and slow draw back to <strong>Key Position (~2:00)</strong> so the line hangs in a tall, rounded <strong>D Loop</strong> behind you. Pull the 4× 16d nails from the upright spine and stake the trainer right where the yarn stops (<strong>+Y front facing target</strong>).
           </p>
         </div>
       </div>
@@ -258,10 +287,10 @@
     <section class="card print-break">
       <div class="row-between" style="margin-bottom: 12px;">
         <div>
-          <div class="kicker">Part 2 · Repeating Drill</div>
-          <h2 class="sec-title">How to Use the Trainer on Each Cast</h2>
+          <div class="kicker">Part 2 · Repeating Anchored Cast Drill</div>
+          <h2 class="sec-title">How to Execute Each Roll Cast on the Trainer</h2>
         </div>
-        <span class="pill-note">Smooth draw → solid anchor → crisp forward stop</span>
+        <span class="pill-note">D Loop → Solid Anchor → Crisp ~10:30 Stop → Straight Fly Leg</span>
       </div>
 
       <div class="grid-3">
@@ -273,22 +302,20 @@
           </div>
           <svg viewBox="0 0 240 130" style="background:rgba(148,163,184,0.08);" role="img" aria-label="Step 3 cast fly line over the compact 120-degree J-Curl V-arms">
             <line x1="8" y1="112" x2="232" y2="112" stroke="#16a34a" stroke-width="2"/>
-            <!-- Front view of v12 J-Curl V-arms -->
             <path d="M 118 88 L 46 32 C 34 22, 42 12, 54 18 L 58 21" fill="none" stroke="#f97316" stroke-width="6.5" stroke-linecap="round"/>
             <path d="M 122 88 L 194 32 C 206 22, 198 12, 186 18 L 182 21" fill="none" stroke="#f97316" stroke-width="6.5" stroke-linecap="round"/>
             <polygon points="104,76 136,76 132,96 108,96" fill="#14b8a6" stroke="#0f766e" stroke-width="1"/>
             <line x1="120" y1="76" x2="120" y2="92" stroke="#0f172a" stroke-width="2.5"/>
             <rect x="96" y="96" width="48" height="16" rx="2" fill="#334155"/>
             <rect x="82" y="108" width="76" height="5" rx="1" fill="#2563eb"/>
-            <!-- Dropping fly line arc into wide 16.25" opening -->
-            <path d="M 60 22 Q 120 48, 180 22" fill="none" stroke="#eab308" stroke-width="2.4" stroke-dasharray="4 3"/>
+            <path d="M 60 22 Q 120 48, 180 22" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="4 3"/>
             <path d="M 120 38 L 120 68" stroke="#0f766e" stroke-width="1.8"/>
             <polygon points="120,73 116,65 124,65" fill="#0f766e"/>
-            <text x="120" y="11" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ca8a04">120° J-curls keep line inside</text>
+            <text x="120" y="11" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ea580c">120° J-curls keep line inside</text>
             <text x="120" y="125" text-anchor="middle" font-size="9.5" fill="currentColor">16.25" clear opening · funnels to slit</text>
           </svg>
           <p class="step-p">
-            Cast or lay the fly line over the wide <strong>J-Curl V-arms</strong>. Even on side-arm sweeps, the inward <strong>120° J-curls</strong> catch the line and drop the leader cleanly down into the center cartridge.
+            Lay or cast the fly line over the wide <strong>120° J-Curl V-arms</strong>. The inward J-curls keep side-arm sweeps from sliding off and funnel the leader cleanly down into the center cartridge.
           </p>
         </div>
 
@@ -296,78 +323,83 @@
         <div class="step-box">
           <div class="step-head">
             <span class="step-num">4</span>
-            <h3 class="step-h">Slow Draw &amp; Seat Yarn</h3>
+            <h3 class="step-h">Slow Draw &amp; Set the Anchor</h3>
           </div>
-          <svg viewBox="0 0 240 130" style="background:rgba(148,163,184,0.08);" role="img" aria-label="Step 4 fly line knot glides over 42 degree ramp while leader drops and yarn seats in 45 degree cavern">
+          <svg viewBox="0 0 240 130" style="background:rgba(148,163,184,0.08);" role="img" aria-label="Step 4 Connection Point glides over 42-degree ramp while leader drops into 1.05mm cavern and seats yarn Anchor">
             <text x="14" y="17" font-size="9.5" font-weight="700" fill="#0f766e">← Target (+Y)</text>
             <text x="226" y="17" text-anchor="end" font-size="9.5" font-weight="600" fill="#64748b">Caster (−Y) →</text>
-            <!-- Stepped-gate cartridge side profile: +Y left (42-deg knot ramp above 45-deg overhanging cavern), -Y right -->
             <path d="M 86 106 L 86 80 L 62 56 L 62 46 L 106 32 L 154 32 L 154 106 Z" fill="#14b8a6" fill-opacity="0.28" stroke="#0f766e" stroke-width="1.8"/>
-            <!-- 42-deg knot ramp highlight on top-left -->
-            <line x1="62" y1="46" x2="106" y2="32" stroke="#eab308" stroke-width="2.6"/>
-            <text x="58" y="34" text-anchor="end" font-size="8.8" font-weight="700" fill="#a16207">Knot glides</text>
-            <text x="58" y="43" text-anchor="end" font-size="8.8" font-weight="700" fill="#a16207">over ramp</text>
-            <!-- Leader sliding right toward caster inside lower 1.05mm cavern -->
-            <line x1="78" y1="78" x2="224" y2="78" stroke="#eab308" stroke-width="2.4"/>
-            <polygon points="228,78 218,74 218,82" fill="#eab308"/>
-            <text x="192" y="69" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ca8a04">Slow draw →</text>
-            <!-- Yarn tucked snugly inside 45-deg cavern -->
+            <line x1="62" y1="46" x2="106" y2="32" stroke="#ea580c" stroke-width="2.6"/>
+            <text x="5" y="34" text-anchor="start" font-size="7.8" font-weight="700" fill="#c2410c">Connection Pt</text>
+            <text x="5" y="43" text-anchor="start" font-size="7.8" font-weight="700" fill="#c2410c">glides over</text>
+            <line x1="78" y1="78" x2="224" y2="78" stroke="#ea580c" stroke-width="2.4"/>
+            <polygon points="228,78 218,74 218,82" fill="#ea580c"/>
+            <text x="192" y="69" text-anchor="middle" font-size="9" font-weight="700" fill="#c2410c">Slow draw →</text>
             <ellipse cx="74" cy="78" rx="11" ry="7" fill="#ec4899" stroke="#f9a8d4" stroke-width="1.4"/>
-            <text x="56" y="100" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ec4899">Yarn seats in</text>
-            <text x="56" y="110" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ec4899">45° cavern</text>
-            <text x="148" y="124" text-anchor="middle" font-size="9.2" fill="currentColor">0.80 mm top gate · 1.05 mm cavern</text>
+            <text x="56" y="100" text-anchor="middle" font-size="9" font-weight="700" fill="#ec4899">Anchor sets in</text>
+            <text x="56" y="110" text-anchor="middle" font-size="9" font-weight="700" fill="#ec4899">45° cavern</text>
+            <text x="148" y="124" text-anchor="middle" font-size="9" fill="currentColor">0.80 mm top gate · 1.05 mm cavern</text>
           </svg>
           <p class="step-p">
-            <strong>Slowly draw</strong> back to <strong>~2 o'clock</strong> to build a deep <strong>D-loop</strong>. Your fly-line-to-leader knot glides smoothly over the <strong>0.80 mm gate &amp; 42° ramp</strong>, then the leader drops into the <strong>1.05 mm cavern</strong> and seats the yarn snugly.
+            <strong>Slowly draw</strong> into your <strong>D Loop</strong> and <strong>Key Position (~2:00)</strong>. Your <strong>Connection Point</strong> (line/leader knot) glides smoothly over the <strong>0.80 mm gate &amp; 42° ramp</strong>, then the leader drops in and sets a solid <strong>Anchor</strong> inside the <strong>45° cavern</strong>.
           </p>
         </div>
 
-        <!-- Step 5 -->
+        <!-- Step 5 (Exact 2024 FFI Straight Fly Leg & High ~10:30 Stop!) -->
         <div class="step-box">
           <div class="step-head">
             <span class="step-num">5</span>
-            <h3 class="step-h">Make the Roll Cast</h3>
+            <h3 class="step-h">Delivery Cast &amp; Straight Fly Leg</h3>
           </div>
-          <svg viewBox="0 0 240 130" style="background:rgba(148,163,184,0.08);" role="img" aria-label="Step 5 deliver roll cast with fly leg unrolling on top parallel to rod leg">
+          <svg viewBox="0 0 240 130" style="background:rgba(148,163,184,0.08);" role="img" aria-label="Step 5 FFI Delivery Cast with crisp high 10:30 Stop, bottom Rod Leg, curved Loop Nose, and parallel Straight Fly Leg on top">
             <line x1="8" y1="112" x2="232" y2="112" stroke="#16a34a" stroke-width="2"/>
+            <!-- Trainer -->
             <rect x="132" y="96" width="9" height="16" fill="#334155"/>
             <path d="M 136 100 L 130 88 C 128 84, 132 82, 134 84" fill="none" stroke="#f97316" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="208" cy="60" r="7" fill="#475569"/>
-            <path d="M 208 67 L 208 90 L 202 112 M 208 90 L 214 112 M 208 73 L 195 72" stroke="#475569" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-            <line x1="195" y1="72" x2="156" y2="54" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
-            <text x="190" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">10:00 Stop</text>
-            <!-- BOTTOM Rod Leg + tight U-nose curving UP + TOP Fly Leg parallel above -->
-            <path d="M 156 54 L 44 54 C 28 54, 28 32, 44 32 L 100 32" fill="none" stroke="#eab308" stroke-width="2.6" stroke-linecap="round"/>
-            <line x1="100" y1="32" x2="132" y2="32" stroke="#64748b" stroke-width="1.6"/>
-            <ellipse cx="136" cy="32" rx="5.5" ry="3.2" fill="#ec4899" stroke="#f9a8d4" stroke-width="0.9"/>
-            <line x1="94" y1="21" x2="54" y2="21" stroke="#ca8a04" stroke-width="1.5"/>
-            <polygon points="48,21 56,17.5 56,24.5" fill="#ca8a04"/>
-            <text x="108" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#ca8a04">Fly leg unrolls on top</text>
-            <text x="102" y="67" text-anchor="middle" font-size="9" font-weight="600" fill="#64748b">Rod leg (bottom)</text>
-            <text x="120" y="125" text-anchor="middle" font-size="9.5" fill="currentColor">Parallel loop · Leader straightens to fly</text>
+            <!-- Caster on right, crisp HIGH ~10:30 Stop (per FFI CI Prep Video!) -->
+            <circle cx="210" cy="60" r="7" fill="#475569"/>
+            <path d="M 210 67 L 210 90 L 204 112 M 210 90 L 216 112 M 210 73 L 196 68" stroke="#475569" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <!-- High ~10:30 rod stop -->
+            <line x1="196" y1="68" x2="170" y2="38" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+            <text x="197" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">~10:30 Stop</text>
+            <!-- Exact FFI p.4 Straight Fly Leg geometry: Rod Leg bottom straight from rod tip -> smooth Loop Nose -> Straight Fly Leg parallel ON TOP! -->
+            <path d="M 170 38 L 46 38 C 28 38, 28 19, 46 19 L 104 19" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Connection Point + Leader + Yarn straight on TOP Straight Fly Leg -->
+            <circle cx="104" cy="19" r="2.3" fill="#0f172a"/>
+            <line x1="104" y1="19" x2="136" y2="19" stroke="#64748b" stroke-width="1.6"/>
+            <ellipse cx="140" cy="19" rx="5.2" ry="3" fill="#ec4899" stroke="#f9a8d4" stroke-width="0.9"/>
+            <!-- FFI Labels -->
+            <text x="92" y="12" text-anchor="middle" font-size="8.8" font-weight="700" fill="#c2410c">Straight Fly Leg (top)</text>
+            <text x="20" y="31" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Nose</text>
+            <text x="108" y="51" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">Rod Leg (bottom)</text>
+            <!-- Direction of Cast arrow (FFI style) -->
+            <line x1="108" y1="68" x2="64" y2="68" stroke="#0284c7" stroke-width="2"/>
+            <polygon points="57,68 66,64 66,72" fill="#0284c7"/>
+            <text x="86" y="79" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0284c7">Direction of Cast</text>
+            <text x="120" y="125" text-anchor="middle" font-size="9.2" fill="currentColor">In-Plane Loop · Leader straightens to fly</text>
           </svg>
           <p class="step-p">
-            Accelerate smoothly forward into a crisp <strong>10 o'clock stop</strong>. The anchored yarn loads the rod and releases cleanly out the rounded front cavern as the <strong>fly leg unrolls on top</strong>, parallel to the rod leg, straightening the leader all the way to the yarn fly.
+            Accelerate smoothly forward to a <strong>crisp high Stop (~10:30)</strong>. The <strong>Loop Nose</strong> rolls past the trainer, peels the yarn free, and unrolls a parallel <strong>Straight Fly Leg</strong> on top of the <strong>Rod Leg</strong> before your <strong>Follow-Through</strong>.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Field Tips -->
+    <!-- Field Tips (2024 FFI Checkpoints) -->
     <section class="card">
-      <h2 class="sec-title" style="font-size:14px;margin-bottom:10px;">Quick Field Tips &amp; Checkpoints</h2>
+      <h2 class="sec-title" style="font-size:14px;margin-bottom:10px;">FFI Roll Cast Checkpoints &amp; Common Flaws</h2>
       <div class="grid-3">
         <div class="mini-box">
-          <div style="font-size:12px;font-weight:700;">Orientation Matters</div>
-          <p class="mini-p">Point the <strong>smooth upright face (+Y)</strong> away from you toward the target so the <strong>42° knot ramp &amp; 45° yarn cavern</strong> face downrange.</p>
+          <div style="font-size:12px;font-weight:700;">180° Principle &amp; Orientation</div>
+          <p class="mini-p">Keep your <strong>Delivery Cast</strong>, <strong>D Loop</strong>, and <strong>Anchor</strong> aligned along the target line, with the smooth upright face (<strong>+Y</strong> ramp &amp; cavern) pointing straight downrange.</p>
         </div>
         <div class="mini-box">
-          <div style="font-size:12px;font-weight:700;">Zero-Slack Slow Draw</div>
-          <p class="mini-p">Avoid jerking back—a slow, steady draw to <strong>~2 o'clock</strong> lets the line hang in a full D-loop, guides the knot smoothly over the top gate, and seats the yarn deep inside the cavern.</p>
+          <div style="font-size:12px;font-weight:700;">Avoid a Blown Anchor</div>
+          <p class="mini-p">Never jerk back—use a smooth, unhurried draw to <strong>Key Position (~2:00)</strong> so the yarn stays anchored until the <strong>Loop Nose</strong> passes over the trainer during the <strong>Delivery Cast</strong>.</p>
         </div>
         <div class="mini-box">
-          <div style="font-size:12px;font-weight:700;">Crisp 10 o'Clock Stop</div>
-          <p class="mini-p">Stop the rod tip cleanly at <strong>10 o'clock</strong> so energy travels cleanly out the top fly leg—watch for parallel legs and a straight leader turnover all the way to the yarn.</p>
+          <div style="font-size:12px;font-weight:700;">Keep the Stop High (~10:30)</div>
+          <p class="mini-p">Dropping the rod tip down to <strong>9:00</strong> during the stroke collapses the loop onto the grass. Stop crisp &amp; high (<strong>~10:30</strong>), let the <strong>Straight Fly Leg</strong> unroll, <em>then</em> <strong>Follow-Through</strong>.</p>
         </div>
       </div>
     </section>
@@ -393,24 +425,24 @@
           caption: 'Start with your ¾"–1" yarn fly 35–40 ft straight ahead, rod tip touching the grass, and zero slack in the line.'
         },
         {
-          name: 'Phase 2 of 5 · 2 o\'Clock Calibration',
-          dur: 4.0,
-          caption: 'Slowly lift and draw the rod back to ~2 o\'clock to form a large D-loop. Pull the 4× 16d nails from the upright spine and stake the trainer right where the yarn stops.'
+          name: 'Phase 2 of 5 · Lift & D Loop Calibration',
+          dur: 4.2,
+          caption: 'Smooth Lift and slow draw to Key Position (~2:00) forming a tall, rounded D Loop behind you. Pull the 4× 16d nails from the upright spine and stake the trainer right at the Anchor Position.'
         },
         {
           name: 'Phase 3 of 5 · Cast Over J-Curl V-Arms',
           dur: 3.4,
-          caption: 'Cast/lay your fly line over the wide 120° J-Curl V-arms. The inward J-curls stop side-arm slip-offs and funnel the leader cleanly into the stepped-gate cartridge.'
+          caption: 'Lay/cast your fly line over the wide 120° J-Curl V-arms. The inward J-curls stop side-arm slip-offs and funnel the leader cleanly down into the stepped-gate cartridge.'
         },
         {
-          name: 'Phase 4 of 5 · Slow Draw & Seat Yarn',
+          name: 'Phase 4 of 5 · Slow Draw & Set Anchor',
           dur: 4.0,
-          caption: 'Slowly draw back to ~2 o\'clock: your fly-line-to-leader knot glides over the 0.80 mm top gate & 42° ramp while the leader drops into the 1.05 mm cavern and seats the yarn.'
+          caption: 'Slowly draw back to Key Position (~2:00): your Connection Point (line/leader knot) glides smoothly over the 0.80 mm top gate & 42° ramp while the yarn sets a solid Anchor inside the 45° cavern.'
         },
         {
-          name: 'Phase 5 of 5 · Deliver Roll Cast',
-          dur: 5.2,
-          caption: 'Accelerate smoothly forward to a crisp 10 o\'clock stop. The yarn releases cleanly forward and the fly leg unrolls on top of and parallel to the bottom rod leg, straightening the leader out to the fly!'
+          name: 'Phase 5 of 5 · Delivery Cast (Before & After Anchor Release)',
+          dur: 6.4,
+          caption: 'Accelerate smoothly into a crisp high ~10:30 Stop! First the Loop Nose rolls past the anchored yarn (FFI Before Anchor Release); then the yarn peels cleanly free and a Straight Fly Leg unrolls parallel above the Rod Leg before Follow-Through!'
         }
       ];
 
@@ -446,13 +478,15 @@
           fg, muted, border, primary,
           pipBg: isDark ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.95)',
           rod: isDark ? '#2dd4bf' : '#0f766e',
-          line: isDark ? '#facc15' : '#ca8a04',
+          line: isDark ? '#fb923c' : '#ea580c', // High-vis orange fly line (matches FFI CI Prep Video!)
           leader: isDark ? '#cbd5e1' : '#64748b',
+          knot: isDark ? '#f8fafc' : '#0f172a',
           yarn: '#ec4899',
           arm: '#f97316',
           cart: '#14b8a6',
           upright: isDark ? '#64748b' : '#334155',
-          foot: '#2563eb'
+          foot: '#2563eb',
+          dirArrow: '#0284c7'
         };
       }
 
@@ -494,10 +528,10 @@
         const marks = [
           { label: '12', ang: -Math.PI / 2 },
           { label: '2', ang: -Math.PI / 6 },
-          { label: '10', ang: -5 * Math.PI / 6 }
+          { label: '10:30', ang: -0.75 * Math.PI }
         ];
         for (const m of marks) {
-          const tx = cx + Math.cos(m.ang) * (r + 10);
+          const tx = cx + Math.cos(m.ang) * (r + 12);
           const ty = cy + Math.sin(m.ang) * (r + 10);
           ctx.fillStyle = (activeHourLabel === m.label) ? colors.rod : colors.muted;
           ctx.fillText(m.label, tx, ty);
@@ -505,37 +539,41 @@
         ctx.restore();
       }
 
-      function drawCaster(x, groundY) {
+      function drawCaster(x, groundY, handOffX = -16, handOffY = -56) {
         ctx.save();
         ctx.strokeStyle = colors.upright;
         ctx.fillStyle = colors.upright;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
+        // Head
         ctx.beginPath();
         ctx.arc(x, groundY - 82, 9, 0, Math.PI * 2);
         ctx.fill();
+        // Cap brim facing left (toward target)
         ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.moveTo(x - 6, groundY - 87);
         ctx.lineTo(x - 16, groundY - 86);
         ctx.stroke();
+        // Torso & legs
         ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(x, groundY - 73);
         ctx.lineTo(x, groundY - 36);
         ctx.moveTo(x, groundY - 36);
-        ctx.lineTo(x - 10, groundY);
+        ctx.lineTo(x - 9, groundY);
         ctx.moveTo(x, groundY - 36);
-        ctx.lineTo(x + 9, groundY);
+        ctx.lineTo(x + 8, groundY);
+        // Casting arm translating smoothly to hand position
         ctx.moveTo(x, groundY - 64);
-        ctx.lineTo(x - 16, groundY - 56);
+        ctx.lineTo(x + handOffX, groundY + handOffY);
         ctx.stroke();
         ctx.restore();
-        return { handX: x - 16, handY: groundY - 56 };
+        return { handX: x + handOffX, handY: groundY + handOffY };
       }
 
       function drawRod(handX, handY, angleRad, bendAmt) {
-        const len = 84;
+        const len = 88;
         const dx = Math.cos(angleRad);
         const dy = Math.sin(angleRad);
         const nx = -dy;
@@ -612,10 +650,19 @@
         ctx.restore();
       }
 
+      function drawKnot(x, y) {
+        ctx.save();
+        ctx.fillStyle = colors.knot;
+        ctx.beginPath();
+        ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
       function drawPiP(W, idx, u) {
         const show = idx >= 2 || (idx === 1 && u > 0.72);
         if (!show) return;
-        const pw = Math.min(232, W * 0.36);
+        const pw = Math.min(234, W * 0.36);
         const ph = 114;
         const px = 14;
         const py = 12;
@@ -636,8 +683,8 @@
           '',
           'Zoom: Staked Orientation (+Y)',
           'Zoom: Leader Drops Into Slit',
-          'Zoom: Knot Glides · Yarn Seats',
-          'Zoom: Clean Forward Release'
+          'Zoom: Connection Pt → Anchor',
+          u < 0.39 ? 'Zoom: Anchor Holds Before Release' : 'Zoom: Clean Forward Release'
         ];
         ctx.fillText(titles[idx], px + 10, py + 16);
 
@@ -653,24 +700,23 @@
         const baseY = py + ph - 14;
         const slitY = baseY - 22;
 
-        // v12 Stepped-Gate cartridge side profile:
-        // Left (+Y target): 42-deg knot-glide ramp above 45-deg overhanging yarn cavern hood!
+        // v12 Stepped-Gate cartridge side profile
         ctx.fillStyle = 'rgba(20, 184, 166, 0.24)';
         ctx.strokeStyle = colors.cart;
         ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.moveTo(cx - 20, baseY);
         ctx.lineTo(cx - 20, baseY - 22);
-        ctx.lineTo(cx - 34, baseY - 36); // 45-deg yarn cavern overhang
-        ctx.lineTo(cx - 34, baseY - 42); // cavern hood nose
-        ctx.lineTo(cx - 8,  baseY - 52); // 42-deg top knot-glide ramp
-        ctx.lineTo(cx + 24, baseY - 52); // rear top
+        ctx.lineTo(cx - 34, baseY - 36);
+        ctx.lineTo(cx - 34, baseY - 42);
+        ctx.lineTo(cx - 8,  baseY - 52);
+        ctx.lineTo(cx + 24, baseY - 52);
         ctx.lineTo(cx + 24, baseY);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        // Highlight 42-deg knot ramp
+        // Highlight 42-deg knot-glide ramp
         ctx.strokeStyle = colors.line;
         ctx.lineWidth = 2.2;
         ctx.beginPath();
@@ -713,26 +759,67 @@
             ctx.fillStyle = '#ec4899';
             ctx.font = '700 9.5px system-ui, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('CAVERN ANCHORED', cx - 10, baseY + 10);
+            ctx.fillText('ANCHOR SET IN CAVERN', cx - 4, baseY + 10);
           }
         } else if (idx === 4) {
-          const pop = smooth(clamp((u - 0.22) / 0.35, 0, 1));
-          const yarnX = lerp(cx - 28, px + 14, pop);
-          const yarnY = lerp(slitY, py + 42, Math.sin(pop * Math.PI * 0.75));
-          ctx.strokeStyle = colors.line;
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          ctx.moveTo(yarnX, yarnY);
-          ctx.quadraticCurveTo(cx, lerp(slitY, py + 36, pop), px + pw - 14, lerp(slitY, py + 40, pop));
-          ctx.stroke();
-          drawYarn(yarnX, yarnY, 5.5);
-          if (u > 0.25) {
+          // Hold yarn anchored through Delivery Stroke AND Before-Anchor-Release roll (u < 0.38)!
+          if (u < 0.38) {
+            const tension = clamp((u - 0.14) / 0.24, 0, 1);
+            const yarnX = cx - 28;
+            const ly = slitY;
+            ctx.strokeStyle = colors.leader;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(yarnX, ly);
+            ctx.quadraticCurveTo(cx, lerp(ly, py + 44, tension * 0.65), px + pw - 14, lerp(ly, py + 38, tension));
+            ctx.stroke();
+            drawYarn(yarnX, ly, 5.5);
+            ctx.fillStyle = '#ec4899';
+            ctx.font = '700 9.2px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(u < 0.18 ? 'LOADING AGAINST ANCHOR' : 'LOOP PASSES OVER ANCHOR', cx, baseY + 10);
+          } else {
+            const pop = smooth(clamp((u - 0.38) / 0.22, 0, 1));
+            const yarnX = lerp(cx - 28, px + 14, pop);
+            const yarnY = lerp(slitY, py + 42, Math.sin(pop * Math.PI * 0.75));
+            ctx.strokeStyle = colors.line;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(yarnX, yarnY);
+            ctx.quadraticCurveTo(cx, lerp(slitY, py + 36, pop), px + pw - 14, lerp(slitY, py + 40, pop));
+            ctx.stroke();
+            drawYarn(yarnX, yarnY, 5.5);
             ctx.fillStyle = colors.rod;
             ctx.font = '700 9.5px system-ui, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('CLEAN FORWARD RELEASE ←', cx, baseY + 10);
+            ctx.fillText('ANCHOR RELEASES FORWARD ←', cx, baseY + 10);
           }
         }
+        ctx.restore();
+      }
+
+      function strokeSubPath(pts, cum, d0, d1, style, width) {
+        ctx.save();
+        ctx.strokeStyle = style;
+        ctx.lineWidth = width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        let started = false;
+        for (let i = 1; i < pts.length; i++) {
+          const a = cum[i - 1], b = cum[i];
+          if (b < d0 || a > d1) continue;
+          const segLen = Math.max(1e-6, b - a);
+          const t0 = clamp((d0 - a) / segLen, 0, 1);
+          const t1 = clamp((d1 - a) / segLen, 0, 1);
+          const x0 = lerp(pts[i - 1].x, pts[i].x, t0);
+          const y0 = lerp(pts[i - 1].y, pts[i].y, t0);
+          const x1 = lerp(pts[i - 1].x, pts[i].x, t1);
+          const y1 = lerp(pts[i - 1].y, pts[i].y, t1);
+          if (!started) { ctx.moveTo(x0, y0); started = true; }
+          ctx.lineTo(x1, y1);
+        }
+        ctx.stroke();
         ctx.restore();
       }
 
@@ -740,9 +827,9 @@
         const W = canvas.clientWidth;
         const H = canvas.clientHeight;
         const groundY = H - 46;
-        const casterX = W - 92;
-        const flyStartX = Math.max(36, W * 0.08);
-        const stakeX = lerp(flyStartX, casterX - 40, 0.58);
+        const casterX = W - 110; // Extra room behind caster for Bruce's authentic tall, sweeping D Loop!
+        const flyStartX = Math.max(36, W * 0.07);
+        const stakeX = lerp(flyStartX, casterX - 38, 0.56);
 
         const grad = ctx.createLinearGradient(0, 0, 0, groundY);
         grad.addColorStop(0, colors.skyTop);
@@ -770,60 +857,56 @@
         phaseCaption.textContent = PHASES[idx].caption;
         pillButtons.forEach((b, i) => b.classList.toggle('active', i === idx));
 
-        const { handX, handY } = drawCaster(casterX, groundY);
-
+        // Angles (radians, caster on right facing left):
+        // 0 = 3:00 (back-right), -PI/2 = 12:00 (vertical), -PI/7 = ~2:00 Key Position,
+        // -0.73*PI = crisp HIGH ~10:30 Stop (FFI CI Prep Video!), -0.96*PI = ~9:00 Follow-Through, 0.79*PI = rod tip at grass
         const ANG_GROUND = 0.79 * Math.PI;
-        const ANG_2OCLOCK = -Math.PI / 5.5;
-        const ANG_10OCLOCK = -4.8 * Math.PI / 6;
-        const ANG_LAY = -5.5 * Math.PI / 6;
-
-        let rodAngle = ANG_GROUND;
-        let rodBend = 0;
-        let clockHighlight = '';
+        const ANG_KEY_POS = -Math.PI / 6.5;   // ~2:00 Key Position
+        const ANG_HIGH_STOP = -0.73 * Math.PI; // Crisp High ~10:30 Stop!
+        const ANG_FOLLOW = -0.95 * Math.PI;    // ~9:15 Follow-Through
 
         if (idx === 0) {
-          rodAngle = ANG_GROUND;
-          const { tipX, tipY } = drawRod(handX, handY, rodAngle, 0);
+          const { handX, handY } = drawCaster(casterX, groundY, -16, -56);
+          const { tipX, tipY } = drawRod(handX, handY, ANG_GROUND, 0);
           const leaderJoinX = lerp(flyStartX, tipX, 0.22);
+
           ctx.strokeStyle = colors.line;
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.moveTo(tipX, tipY);
           ctx.lineTo(leaderJoinX, groundY - 2);
           ctx.stroke();
+
           ctx.strokeStyle = colors.leader;
           ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.moveTo(leaderJoinX, groundY - 2);
           ctx.lineTo(flyStartX, groundY - 2);
           ctx.stroke();
+
+          drawKnot(leaderJoinX, groundY - 2);
           drawYarn(flyStartX, groundY - 3, 5.5);
 
-          ctx.strokeStyle = colors.muted;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(flyStartX, groundY + 32);
-          ctx.lineTo(casterX - 18, groundY + 32);
-          ctx.stroke();
           ctx.fillStyle = colors.fg;
           ctx.font = '600 10.5px system-ui, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('35–40 ft straight line · Zero slack · Rod tip at grass', (flyStartX + casterX) * 0.48, groundY + 29);
+          ctx.fillText('35–40 ft straight layout · Zero slack · Rod tip at grass', (flyStartX + casterX) * 0.48, groundY + 33);
 
         } else if (idx === 1) {
-          const lift = smooth(clamp(u / 0.65, 0, 1));
-          rodAngle = lerp(-1.21 * Math.PI, ANG_2OCLOCK, lift);
-          clockHighlight = lift > 0.7 ? '2' : '';
-          drawClockDial(handX, handY, 34, clockHighlight);
-          const { tipX, tipY } = drawRod(handX, handY, rodAngle, lift * 4);
+          const lift = smooth(clamp(u / 0.62, 0, 1));
+          const { handX, handY } = drawCaster(casterX, groundY, lerp(-16, -8, lift), lerp(-56, -66, lift));
+          const rodAngle = lerp(-1.21 * Math.PI, ANG_KEY_POS, lift);
+          drawClockDial(handX, handY, 34, lift > 0.7 ? '2' : '');
+          const { tipX, tipY } = drawRod(handX, handY, rodAngle, lift * 5);
 
           const yarnX = lerp(flyStartX, stakeX - 5, lift);
           const leaderJoinX = yarnX + (stakeX - flyStartX) * 0.28;
 
+          // Authentic tall, sweeping rounded D Loop behind caster (matches FFI CI Prep Video step_201_shot_1!)
           const p0 = { x: tipX, y: tipY };
-          const p1 = { x: lerp(tipX - 20, tipX + 44, lift), y: lerp(tipY + 8, tipY + 34, lift) };
-          const p2 = { x: lerp(tipX - 40, casterX + 26, lift), y: groundY - 3 };
-          const p3 = { x: Math.min(casterX - 24, leaderJoinX + 36), y: groundY - 2 };
+          const p1 = { x: lerp(tipX - 20, Math.min(W - 10, tipX + 36), lift), y: lerp(tipY + 12, tipY + 52, lift) };
+          const p2 = { x: lerp(tipX - 40, Math.min(W - 16, casterX + 54), lift), y: groundY - 3 };
+          const p3 = { x: Math.min(casterX - 10, leaderJoinX + 44), y: groundY - 2 };
 
           ctx.strokeStyle = colors.line;
           ctx.lineWidth = 3;
@@ -839,13 +922,18 @@
           ctx.moveTo(leaderJoinX, groundY - 2);
           ctx.lineTo(yarnX, groundY - 2);
           ctx.stroke();
+
+          drawKnot(leaderJoinX, groundY - 2);
           drawYarn(yarnX, groundY - 3, 5.5);
 
           if (lift > 0.75) {
             ctx.fillStyle = colors.line;
             ctx.font = '700 11px system-ui, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('D-Loop', tipX + 24, groundY - 58);
+            ctx.fillText('D Loop', Math.min(W - 28, casterX + 54), groundY - 46);
+            ctx.fillStyle = colors.rod;
+            ctx.font = '600 10px system-ui, sans-serif';
+            ctx.fillText('Key Position', tipX - 8, tipY - 12);
           }
 
           if (u > 0.62) {
@@ -855,13 +943,14 @@
             ctx.fillStyle = colors.rod;
             ctx.font = '700 11px system-ui, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('Stake Trainer Here!', stakeX, groundY + 34);
+            ctx.fillText('Stake Trainer at Anchor Position!', stakeX, groundY + 34);
           }
 
         } else if (idx === 2) {
           drawTrainerSide(stakeX, groundY, 1);
           const settle = smooth(clamp(u / 0.85, 0, 1));
-          rodAngle = lerp(ANG_10OCLOCK, ANG_LAY, settle);
+          const { handX, handY } = drawCaster(casterX, groundY, -18, -54);
+          const rodAngle = lerp(ANG_HIGH_STOP, ANG_FOLLOW, settle);
           drawClockDial(handX, handY, 34, '');
           const { tipX, tipY } = drawRod(handX, handY, rodAngle, 0);
 
@@ -884,6 +973,7 @@
           ctx.lineTo(stakeX, lineOverY);
           ctx.lineTo(yarnX, yarnY);
           ctx.stroke();
+          drawKnot(stakeX + 18, lineOverY);
           drawYarn(yarnX, yarnY, 5.5);
 
           ctx.fillStyle = colors.arm;
@@ -894,9 +984,9 @@
         } else if (idx === 3) {
           drawTrainerSide(stakeX, groundY, 1);
           const drawP = smooth(clamp(u / 0.82, 0, 1));
-          rodAngle = lerp(ANG_LAY, ANG_2OCLOCK, drawP);
-          clockHighlight = drawP > 0.7 ? '2' : '';
-          drawClockDial(handX, handY, 34, clockHighlight);
+          const { handX, handY } = drawCaster(casterX, groundY, lerp(-18, -8, drawP), lerp(-54, -66, drawP));
+          const rodAngle = lerp(ANG_FOLLOW, ANG_KEY_POS, drawP);
+          drawClockDial(handX, handY, 34, drawP > 0.7 ? '2' : '');
           const { tipX, tipY } = drawRod(handX, handY, rodAngle, drawP * 6);
 
           const slitY = groundY - 22;
@@ -904,8 +994,8 @@
           const yarnY = lerp(groundY - 4, slitY, drawP);
 
           const p0 = { x: tipX, y: tipY };
-          const p1 = { x: lerp(tipX - 30, tipX + 52, drawP), y: lerp(tipY + 20, tipY + 46, drawP) };
-          const p2 = { x: lerp(stakeX + 55, casterX + 34, drawP), y: lerp(groundY - 16, groundY - 4, drawP) };
+          const p1 = { x: lerp(tipX - 24, Math.min(W - 10, tipX + 38), drawP), y: lerp(tipY + 20, tipY + 54, drawP) };
+          const p2 = { x: lerp(stakeX + 55, Math.min(W - 16, casterX + 56), drawP), y: lerp(groundY - 16, groundY - 3, drawP) };
           const p3 = { x: stakeX + 26, y: slitY + 2 };
 
           ctx.strokeStyle = colors.line;
@@ -921,45 +1011,59 @@
           ctx.moveTo(p3.x, p3.y);
           ctx.lineTo(yarnX, yarnY);
           ctx.stroke();
+          drawKnot(p3.x, p3.y);
           drawYarn(yarnX, yarnY, 5.5);
 
           if (drawP > 0.75) {
             ctx.fillStyle = colors.line;
             ctx.font = '700 11px system-ui, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('Full D-Loop', tipX + 26, groundY - 64);
+            ctx.fillText('Full D Loop', Math.min(W - 34, casterX + 52), groundY - 50);
           }
           ctx.fillStyle = '#ec4899';
           ctx.font = '700 11px system-ui, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(drawP > 0.85 ? 'Yarn seated in 45° cavern!' : 'Slow draw · knot glides over 42° ramp...', stakeX, groundY + 34);
+          ctx.fillText(
+            drawP > 0.85 ? 'Anchor set in 45° cavern · Key Position ready!' : 'Slow draw · Connection Point glides over 42° ramp...',
+            stakeX, groundY + 34
+          );
 
         } else {
+          // Phase 5: Official 4-Stage FFI Roll Cast Delivery!
+          // 5A (0.00..0.18): Delivery Cast Acceleration (Translation + Rotation) -> Crisp HIGH ~10:30 Stop!
+          // 5B (0.18..0.38): FFI "Anchored Cast — Before Anchor Release" (p. 5): Loop Nose rolls past trainer while yarn stays anchored!
+          // 5C (0.38..0.82): Anchor Releases Forward -> Narrow In-Plane Loop with STRAIGHT FLY LEG parallel above ROD LEG (FFI p. 4)!
+          // 5D (0.82..1.00): Leader completely straightened -> Smooth Follow-Through (~10:30 -> 9:15) to grass!
           drawTrainerSide(stakeX, groundY, 1);
-          const stroke = smooth(clamp(u / 0.24, 0, 1));
-          const settleP = smooth(clamp((u - 0.80) / 0.20, 0, 1));
+          const stroke = smooth(clamp(u / 0.18, 0, 1));
+          const followP = smooth(clamp((u - 0.82) / 0.18, 0, 1));
 
-          rodAngle = u < 0.80
-            ? lerp(ANG_2OCLOCK, ANG_10OCLOCK, stroke)
-            : lerp(ANG_10OCLOCK, ANG_LAY, settleP);
-          rodBend = u < 0.25 ? Math.sin(stroke * Math.PI) * 26 : 0;
-          clockHighlight = stroke > 0.8 ? '10' : '2';
+          const handOffX = u < 0.82 ? lerp(-8, -24, stroke) : lerp(-24, -20, followP);
+          const handOffY = u < 0.82 ? lerp(-66, -64, stroke) : lerp(-64, -52, followP);
+          const { handX, handY } = drawCaster(casterX, groundY, handOffX, handOffY);
+
+          const rodAngle = u < 0.82
+            ? lerp(ANG_KEY_POS, ANG_HIGH_STOP, stroke)
+            : lerp(ANG_HIGH_STOP, ANG_FOLLOW, followP);
+          const rodBend = u < 0.19 ? Math.sin(stroke * Math.PI) * 26 : 0;
+          const clockHighlight = u < 0.12 ? '2' : (u < 0.82 ? '10:30' : '');
           drawClockDial(handX, handY, 34, clockHighlight);
           const { tipX, tipY } = drawRod(handX, handY, rodAngle, rodBend);
 
           const slitY = groundY - 22;
-          const totalCastLen = Math.max(120, tipX - flyStartX);
+          const totalCastLen = Math.max(140, tipX - flyStartX);
           const leaderLen = totalCastLen * 0.22;
 
-          if (u < 0.24) {
-            const loadP = u / 0.24;
+          if (u < 0.18) {
+            // Stage 5A: Delivery Cast acceleration loading rod against Anchor
+            const loadP = u / 0.18;
             ctx.strokeStyle = colors.line;
             ctx.lineWidth = 3;
             ctx.beginPath();
             ctx.moveTo(tipX, tipY);
             ctx.bezierCurveTo(
-              lerp(tipX + 44, tipX + 16, loadP), tipY + 34,
-              lerp(casterX + 26, stakeX + 42, loadP), groundY - 12,
+              lerp(tipX + 38, tipX + 8, loadP), lerp(tipY + 46, tipY + 18, loadP),
+              lerp(casterX + 46, stakeX + 48, loadP), lerp(groundY - 6, groundY - 18, loadP),
               stakeX + 18, slitY
             );
             ctx.stroke();
@@ -970,23 +1074,89 @@
             ctx.moveTo(stakeX + 18, slitY);
             ctx.lineTo(stakeX - 8, slitY);
             ctx.stroke();
+            drawKnot(stakeX + 18, slitY);
             drawYarn(stakeX - 8, slitY, 5.5);
 
             ctx.fillStyle = colors.rod;
             ctx.font = '700 11px system-ui, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('Rod loading against anchored yarn!', stakeX, groundY + 34);
-          } else if (u < 0.80) {
-            const p = easeOut(clamp((u - 0.24) / 0.56, 0, 1));
-            const topSpan0 = Math.min(115, (stakeX - flyStartX) * 0.48);
+            ctx.fillText('Delivery Cast: rod loading against Anchor into crisp high ~10:30 Stop!', (flyStartX + casterX) * 0.48, groundY + 34);
+
+          } else if (u < 0.38) {
+            // Stage 5B: FFI "Anchored Cast — Before Anchor Release" (FFI Definitions p. 5 top-right!)
+            // Rod Leg shoots straight forward from stopped ~10:30 tip -> Loop Nose rolls forward PAST trainer ->
+            // Fly Leg arches back down into the STILL-ANCHORED yarn in the cartridge!
+            const b = smooth((u - 0.18) / 0.20);
+            const rodLegY = tipY;
+            const noseX = lerp(tipX - 38, stakeX - 58, b);
+            const loopH = lerp(34, 28, b);
+            const R = loopH * 0.5;
+            const topY = rodLegY - loopH;
+
+            // Sample continuous path: Rod Tip -> Rod Leg -> Loop Nose -> Top Arch curving down to anchored Yarn at (stakeX - 8, slitY)!
+            const pts = [];
+            pts.push({ x: tipX, y: rodLegY });
+            pts.push({ x: noseX, y: rodLegY });
+            const nArc = 14;
+            for (let k = 1; k <= nArc; k++) {
+              const ang = Math.PI * 0.5 + (k / nArc) * Math.PI;
+              pts.push({
+                x: noseX + Math.cos(ang) * (R * 1.15),
+                y: (rodLegY - R) + Math.sin(ang) * R
+              });
+            }
+            // Smooth rolling curve sweeping back from top of Loop Nose down into the anchored yarn in the tool!
+            const pA = { x: noseX, y: topY };
+            const pB = { x: lerp(tipX - 8, stakeX + 58, b), y: topY - 4 };
+            const pC = { x: lerp(stakeX + 46, stakeX + 26, b), y: lerp(slitY - 12, slitY - 36, b) };
+            const pD = { x: stakeX - 8, y: slitY };
+            const nBez = 18;
+            for (let k = 1; k <= nBez; k++) {
+              const s = k / nBez;
+              const m = 1 - s;
+              pts.push({
+                x: m*m*m*pA.x + 3*m*m*s*pB.x + 3*m*s*s*pC.x + s*s*s*pD.x,
+                y: m*m*m*pA.y + 3*m*m*s*pB.y + 3*m*s*s*pC.y + s*s*s*pD.y
+              });
+            }
+
+            const cum = [0];
+            for (let i = 1; i < pts.length; i++) {
+              cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+            }
+            const totalPath = cum[cum.length - 1];
+            const splitDist = Math.max(0, totalPath - leaderLen * 0.55);
+
+            strokeSubPath(pts, cum, 0, splitDist, colors.line, 3);
+            strokeSubPath(pts, cum, splitDist, totalPath, colors.leader, 1.8);
+            drawYarn(stakeX - 8, slitY, 5.5);
+
+            ctx.fillStyle = colors.line;
+            ctx.font = '700 10px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Loop Nose overtakes Anchor', noseX, topY - 10);
+            ctx.fillStyle = colors.muted;
+            ctx.font = '600 9.5px system-ui, sans-serif';
+            ctx.fillText('Rod Leg', (tipX + noseX) * 0.5, rodLegY + 14);
+
+            ctx.fillStyle = colors.rod;
+            ctx.font = '700 11px system-ui, sans-serif';
+            ctx.fillText('FFI Before Anchor Release: Loop rolls past trainer while yarn stays anchored!', (flyStartX + casterX) * 0.48, groundY + 34);
+
+          } else if (u < 0.82) {
+            // Stage 5C: Anchor Releases Forward -> Narrow In-Plane Loop with STRAIGHT FLY LEG parallel above ROD LEG (FFI p. 4!)
+            const p = easeOut(clamp((u - 0.38) / 0.44, 0, 1));
             const rodLegY = tipY;
             const closeFactor = 1 - smooth(clamp((p - 0.80) / 0.20, 0, 1));
             const loopH = 26 * closeFactor;
             const R = loopH * 0.5;
             const flyLegY = rodLegY - loopH;
 
-            const noseX = lerp(stakeX - topSpan0, flyStartX, p);
-            const flyX = lerp(stakeX + 6, flyStartX, p);
+            const noseX = lerp(stakeX - 58, flyStartX, p);
+            const flyX = lerp(stakeX + 18, flyStartX, p);
+            // Smoothly lift yarn up from cavern into the straight horizontal Fly Leg during first 18% of 5C
+            const liftUp = smooth(clamp(p / 0.18, 0, 1));
+            const yarnY = lerp(slitY - 18, flyLegY, liftUp);
 
             const pts = [];
             pts.push({ x: tipX, y: rodLegY });
@@ -1001,7 +1171,8 @@
                 });
               }
             }
-            pts.push({ x: flyX, y: flyLegY });
+            pts.push({ x: lerp(noseX, flyX, 0.55), y: flyLegY });
+            pts.push({ x: flyX, y: yarnY });
 
             const cum = [0];
             for (let i = 1; i < pts.length; i++) {
@@ -1010,59 +1181,39 @@
             const totalPath = cum[cum.length - 1];
             const splitDist = Math.max(0, totalPath - leaderLen);
 
-            const strokeSubPath = (d0, d1, style, width) => {
-              ctx.save();
-              ctx.strokeStyle = style;
-              ctx.lineWidth = width;
-              ctx.lineCap = 'round';
-              ctx.lineJoin = 'round';
-              ctx.beginPath();
-              let started = false;
-              for (let i = 1; i < pts.length; i++) {
-                const a = cum[i - 1], b = cum[i];
-                if (b < d0 || a > d1) continue;
-                const segLen = Math.max(1e-6, b - a);
-                const t0 = clamp((d0 - a) / segLen, 0, 1);
-                const t1 = clamp((d1 - a) / segLen, 0, 1);
-                const x0 = lerp(pts[i - 1].x, pts[i].x, t0);
-                const y0 = lerp(pts[i - 1].y, pts[i].y, t0);
-                const x1 = lerp(pts[i - 1].x, pts[i].x, t1);
-                const y1 = lerp(pts[i - 1].y, pts[i].y, t1);
-                if (!started) { ctx.moveTo(x0, y0); started = true; }
-                ctx.lineTo(x1, y1);
-              }
-              ctx.stroke();
-              ctx.restore();
-            };
+            strokeSubPath(pts, cum, 0, splitDist, colors.line, 3);
+            strokeSubPath(pts, cum, splitDist, totalPath, colors.leader, 1.8);
+            drawYarn(flyX, yarnY, 5.5);
 
-            strokeSubPath(0, splitDist, colors.line, 3);
-            strokeSubPath(splitDist, totalPath, colors.leader, 1.8);
-            drawYarn(flyX, flyLegY, 5.5);
-
-            if (p > 0.05 && p < 0.78) {
+            // Live FFI Anatomy Callouts (Rod Leg, Loop Nose, Straight Fly Leg, Direction of Cast)
+            if (p > 0.10 && p < 0.78) {
               const topMidX = (noseX + flyX) * 0.5;
               const botMidX = (noseX + tipX) * 0.5;
               ctx.fillStyle = colors.line;
               ctx.font = '700 10.5px system-ui, sans-serif';
               ctx.textAlign = 'center';
-              ctx.fillText('← Fly leg (on top)', topMidX, flyLegY - 10);
+              ctx.fillText('← Straight Fly Leg (on top)', topMidX, flyLegY - 10);
+              ctx.fillStyle = colors.fg;
+              ctx.font = '700 9.5px system-ui, sans-serif';
+              ctx.fillText('Loop Nose', noseX - R - 26, rodLegY - R);
               ctx.fillStyle = colors.muted;
               ctx.font = '600 10px system-ui, sans-serif';
-              ctx.fillText('Rod leg (bottom)', botMidX, rodLegY + 15);
+              ctx.fillText('Rod Leg (bottom)', botMidX, rodLegY + 15);
             }
 
             ctx.fillStyle = colors.rod;
             ctx.font = '700 11px system-ui, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(
-              p < 0.82
-                ? 'Crisp 10 o\'clock stop → Fly leg unrolls on top, parallel to rod leg!'
-                : 'Leader straightens completely out to the yarn fly!',
-              (flyStartX + casterX) * 0.48,
-              groundY + 34
+              p < 0.80
+                ? 'Anchor released! Straight Fly Leg unrolls parallel above Rod Leg'
+                : 'Tapered leader straightens completely out to the yarn fly!',
+              (flyStartX + casterX) * 0.48, groundY + 34
             );
+
           } else {
-            const lineY = lerp(tipY, groundY - 3, settleP);
+            // Stage 5D: Completely straightened line + leader settling smoothly with Follow-Through
+            const lineY = lerp(tipY, groundY - 3, followP);
             const leaderJoinX = flyStartX + leaderLen;
 
             ctx.strokeStyle = colors.line;
@@ -1079,12 +1230,14 @@
             ctx.moveTo(leaderJoinX, lineY);
             ctx.lineTo(flyStartX, lineY);
             ctx.stroke();
+
+            drawKnot(leaderJoinX, lineY);
             drawYarn(flyStartX, lineY, 5.5);
 
             ctx.fillStyle = colors.rod;
             ctx.font = '700 11px system-ui, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('Leader straightens completely out to the yarn fly (35–40 ft)!', (flyStartX + casterX) * 0.48, groundY + 34);
+            ctx.fillText('Smooth Follow-Through · Straight Line Presentation out to 35–40 ft!', (flyStartX + casterX) * 0.48, groundY + 34);
           }
         }
 
