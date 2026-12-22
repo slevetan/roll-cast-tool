@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roll Cast Grass Trainer (v12) — Quick Field Hub</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --fg: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 36px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    header { text-align: center; padding: 8px 4px 12px; }
+    .kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--primary); }
+    h1 { margin: 4px 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .sub { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+    .card-link {
+      display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .card-link:hover, .card-link:active { border-color: var(--primary); transform: translateY(-1px); }
+    .ico {
+      width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .c-body { flex: 1; min-width: 0; }
+    .c-title { font-size: 15.5px; font-weight: 800; margin: 0 0 2px; }
+    .c-desc { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.4; }
+    .chev { font-size: 18px; color: var(--muted); font-weight: 700; }
+    .pdf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; color: var(--fg); background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 10px; font-size: 12.5px; font-weight: 700; text-align: center;
+    }
+    .mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+    footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">Fly-Casting Practice Tool · v12</div>
+      <h1>Roll Cast Grass Trainer</h1>
+      <p class="sub">Tap any guide below — works right in your phone browser with zero app downloads.</p>
+    </header>
+
+    <a class="card-link" href="assembly.html">
+      <div class="ico" style="background:rgba(16,185,129,0.14);color:#059669;">🔧</div>
+      <div class="c-body">
+        <div class="c-title">Assembly &amp; Flat-Pack Guide</div>
+        <p class="c-desc">15-second tool-free setup, 120° J-Curl arms, stepped-gate cartridge &amp; 4-nail spine storage.</p>
+      </div>
+      <span class="chev">›</span>
+    </a>
+
+    <a class="card-link" href="use.html">
+      <div class="ico" style="background:rgba(15,118,110,0.14);color:#0f766e;">▶</div>
+      <div class="c-body">
+        <div class="c-title">Field Setup &amp; Live Roll Cast Animation</div>
+        <p class="c-desc">2 o'clock D-loop calibration, interactive 5-phase roll cast video/animation &amp; casting checkpoints.</p>
+      </div>
+      <span class="chev">›</span>
+    </a>
+
+    <a class="card-link" href="viewer3d.html">
+      <div class="ico" style="background:rgba(249,115,22,0.14);color:#ea580c;">🧊</div>
+      <div class="c-body">
+        <div class="c-title">Interactive 3D Model Viewer</div>
+        <p class="c-desc">Spin, zoom, toggle Assembled / Exploded / Flat-Pack (with 4× 16d nails) &amp; live cross-sections.</p>
+      </div>
+      <span class="chev">›</span>
+    </a>
+
+    <a class="card-link" rel="ar" href="roll_cast_trainer_v12.usdz">
+      <div class="ico" style="background:rgba(37,99,235,0.14);color:#2563eb;">📱</div>
+      <div class="c-body">
+        <div class="c-title">View Life-Size in AR (iPhone / iPad)</div>
+        <p class="c-desc">Place the full-scale trainer on your lawn or workbench in Apple Quick Look AR.</p>
+      </div>
+      <span class="chev">›</span>
+    </a>
+
+    <div class="pdf-row">
+      <a class="mini-btn" href="assembly_instructions_v12.pdf">📄 Assembly PDF</a>
+      <a class="mini-btn" href="use_instructions_v12.pdf">📄 Use Guide PDF</a>
+    </div>
+
+    <footer>
+      Roll Cast Grass Trainer · v12 Master Release · 100% Self-Contained
+    </footer>
+  </div>
+</body>
+</html>
